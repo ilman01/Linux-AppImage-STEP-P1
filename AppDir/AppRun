@@ -12,6 +12,7 @@ cd "$GAME_DIR"
 
 # Initialize or update the Wine prefix
 export WINEBOOT_HIDE_DIALOG=1
+export WINEDLLOVERRIDES="mscoree=;d3d8,d3d9,d3d10core,d3d11,dxgi=n,b"
 
 if [[ ! -f "$WINEPREFIX/system.reg" ]]; then
     wineboot -i
@@ -26,8 +27,6 @@ cp --remove-destination \
 cp --remove-destination \
     "$DXVK_DIR/x32/"*.dll \
     "$WINEPREFIX/drive_c/windows/syswow64/"
-
-export WINEDLLOVERRIDES="d3d8,d3d9,d3d10core,d3d11,dxgi=n,b"
 
 # Extract executable into the game directory
 GAME_EXE="$(mktemp "$GAME_DIR/.step_p1_XXXXXXXX.exe")"
