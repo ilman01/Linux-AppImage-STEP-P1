@@ -6,7 +6,7 @@ WINE_DIR="$APPDIR/usr/wine"
 DXVK_DIR="$APPDIR/usr/dxvk"
 
 export PATH="$WINE_DIR/bin:$PATH"
-export WINEPREFIX="$GAME_DIR/.wine"
+export WINEPREFIX="$GAME_DIR/wineprefix"
 
 cd "$GAME_DIR"
 
