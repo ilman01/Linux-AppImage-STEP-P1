@@ -2,8 +2,10 @@
 set -euo pipefail
 
 GAME_DIR="$(dirname "$APPIMAGE")"
+WINE_DIR="$APPDIR/usr/wine"
+DXVK_DIR="$APPDIR/usr/dxvk"
 
-export PATH="$APPDIR/usr/wine/bin:$PATH"
+export PATH="$WINE_DIR/bin:$PATH"
 export WINEPREFIX="$GAME_DIR/.wine"
 
 cd "$GAME_DIR"
@@ -14,18 +16,26 @@ wineserver -w
 
 # Install DXVK
 cp --remove-destination \
-    "$APPDIR/usr/dxvk/x64/"*.dll \
+    "$DXVK_DIR/x64/"*.dll \
     "$WINEPREFIX/drive_c/windows/system32/"
 
 cp --remove-destination \
-    "$APPDIR/usr/dxvk/x32/"*.dll \
+    "$DXVK_DIR/x32/"*.dll \
     "$WINEPREFIX/drive_c/windows/syswow64/"
 
 export WINEDLLOVERRIDES="d3d8,d3d9,d3d10core,d3d11,dxgi=n,b"
 
+# Extract executable into the game directory
+GAME_EXE="$(mktemp "$GAME_DIR/.step_p1_XXXXXXXX.exe")"
+
+# Automatically remove the temporary executable on exit
+trap 'rm -f -- "$GAME_EXE"' EXIT
+
+cp "$APPDIR/usr/STEP_P1.exe" "$GAME_EXE"
+
 # Launch STEP_P1
 status=0
-wine "$APPDIR/usr/STEP_P1.exe" "$@" || status=$?
+wine "$GAME_EXE" "$@" || status=$?
 
 wineserver -w
 exit "$status"
