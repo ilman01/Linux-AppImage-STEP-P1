@@ -11,8 +11,12 @@ export WINEPREFIX="$GAME_DIR/.wine"
 cd "$GAME_DIR"
 
 # Initialize or update the Wine prefix
-wineboot -u
-wineserver -w
+export WINEBOOT_HIDE_DIALOG=1
+
+if [[ ! -f "$WINEPREFIX/system.reg" ]]; then
+    wineboot -i
+    wineserver -w
+fi
 
 # Install DXVK
 cp --remove-destination \
