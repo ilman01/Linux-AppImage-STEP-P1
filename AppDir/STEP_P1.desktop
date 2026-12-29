@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=STEP P1
+Comment=STEP P1 for Linux
+Exec=STEP_P1
+Icon=STEP_P1
+Categories=Game;
+Terminal=false
